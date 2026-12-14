@@ -12,58 +12,68 @@ $$
 \frac{d\psi}{dt} = \mathcal{L}(\psi) + \mathcal{N}(\psi, \mathbf{u})
 $$
 
-where $\mathcal{L}$ is a linear dissipative operator, $\mathcal{N}$ captures nonlinear couplings, and $\mathbf{u}$ represents external energy or information flux, trajectories contract exponentially onto a finite-dimensional **inertial manifold** $\mathcal{M} \subset \mathcal{H}$.
+where $\mathcal{L}$ is a linear dissipative operator, $\mathcal{N}$ captures nonlinear couplings, and $\mathbf{u}$ represents external energy or information flux, trajectories contract exponentially onto a finite-dimensional, normally hyperbolic **inertial manifold** $\mathcal{M} \subset \mathcal{H}$.
 
-Locally, the geometry of $\mathcal{M}$ is characterized by the eigenvalue spectrum of the Fisher Information Matrix (FIM) or state covariance matrix:
+To avoid conflating geometric variance, parameter sensitivity, and dynamical stability, EMD tracks three distinct local spectra:
 
-$$
-\lambda_1 \ge \lambda_2 \ge \dots \ge \lambda_d \gg \lambda_{d+1} \ge \dots
-$$
+1. **State / Response Covariance ($\Sigma$):** Eigenvalues $\lambda_1(\Sigma) \ge \lambda_2(\Sigma) \ge \dots$ quantify active variance across macroscopic coordinates and determine effective dimensionality $d_{\text{eff}}$. For adaptive systems representing an input manifold of intrinsic dimension $d_{\text{in}}$, the covariance spectrum $\lambda_n(\Sigma) \propto n^{-\alpha}$ faces a **geometric smoothness ceiling**:
 
-In generic nonlinear multiparameter systems, sensitivity eigenvalues decay rapidly, forming a **hyperribbon** governed by $d$ "stiff" macroscopic coordinates and an orthogonal complement $\mathcal{M}^\perp$ of "sloppy" microscopic directions.
+   $$
+   \alpha \ge 1 + \frac{2}{d_{\text{in}}}
+   $$
 
-For adaptive systems representing an input manifold of intrinsic dimension $d_{\text{in}}$, the covariance spectrum $\lambda_n \propto n^{-\alpha}$ faces a **geometric smoothness ceiling**:
+   Approaching this bound from above ($\Delta\alpha \to 0^+$) maximizes representational expressivity; violating it ($\alpha < 1 + 2/d_{\text{in}}$) causes the representational manifold to become non-differentiable (fractal), destroying local generalization.
 
-$$
-\alpha \ge 1 + \frac{2}{d_{\text{in}}}
-$$
+2. **Parameter-Space Fisher Information ($\mathbf{F}_{\text{FIM}}$):** Sensitivity eigenvalues $\lambda_1(\mathbf{F}_{\text{FIM}}) \ge \lambda_2(\mathbf{F}_{\text{FIM}}) \ge \dots$ decay rapidly across generic nonlinear multiparameter models, forming a **hyperribbon** governed by $d$ "stiff" load-bearing parameter combinations and a vast orthogonal complement of "sloppy" directions. While both $\Sigma$ and $\mathbf{F}_{\text{FIM}}$ generically display steep spectral decay, they are duals rather than identical objects (e.g., Cramér–Rao $\operatorname{Cov}(\hat{\theta}) \succeq \mathbf{F}_{\text{FIM}}(\theta)^{-1}$).
 
-Approaching this bound from above maximizes representational expressivity; violating it ($\alpha < 1 + 2/d_{\text{in}}$) causes the representational manifold to become non-differentiable (fractal), destroying local generalization.
+3. **Transverse Stability Exponents ($\mu_\perp$):** Linearized perturbations in the orthogonal complement $\mathcal{M}^\perp$ evolve according to transverse Jacobian eigenvalues / Lyapunov exponents $\mu_\perp$. On a stable attracting manifold, $\operatorname{Re}(\mu_\perp) < 0$ uniformly, setting the restoring timescale $\tau_{\text{rec}} \sim |\operatorname{Re}(\mu_\perp)|^{-1}$.
 
 ### 1.2 Categorical Backbone and $\epsilon$-Approximate Dynamical Morphisms
 
 To formalize compositional coupling across scales, EMD adopts a typed categorical representation of open dynamical systems ($\mathbf{Dyn}$):
 
 * **Typed Interfaces and Admissible Domains:** An object $S = (X, D_X, E, f)$ consists of a typed state space $X$, an admissible domain $D_X \subseteq X$ encoding physical/operational constraints, an environment/input space $E$, and dynamics $\dot{x} = f(x, e)$.
-* **Domain Preservation:** A static or dynamic map $\phi: (X, D_X) \to (Y, D_Y)$ is admissible if $\phi(D_X) \subseteq D_Y$. Composing verified maps preserves admissibility automatically: $(g \circ f)(D_X) \subseteq D_Z$.
-* **$\epsilon$-Approximate Dynamical Morphisms:** Between two open dynamical systems $S = (X, D_X, E, f)$ and $T = (Y, D_Y, F, g)$, a morphism $(\alpha, \alpha_E): S \to T$ with state projection $\alpha: X \to Y$ and input map $\alpha_E: E \to F$ satisfies the **bounded-distortion simulation condition**:
+* **Domain Preservation:** A static or dynamic map $\phi: (X, D_X) \to (Y, D_Y)$ is admissible if $\phi(D_X) \subseteq D_Y$. Composing verified maps preserves admissibility automatically: $(h \circ \phi)(D_X) \subseteq D_Z$.
+* **$\epsilon$-Approximate Dynamical Morphisms (Structural Leakage $\epsilon_{\text{morph}}$):** Between two open dynamical systems $S = (X, D_X, E, f)$ and $T = (Y, D_Y, F, g)$, a morphism $(\phi, \phi_E): S \to T$ with admissible state projection $\phi: X \to Y$ and input map $\phi_E: E \to F$ satisfies the **bounded-distortion simulation condition**:
 
 $$
-\sup_{x \in D_X, \, e \in E} \left\| d\alpha_x \big(f(x, e)\big) - g\big(\alpha(x), \alpha_E(e)\big) \right\| \le \epsilon
+\sup_{x \in D_X, \, e \in E} \left\| d\phi_x \big(f(x, e)\big) - g\big(\phi(x), \phi_E(e)\big) \right\| \le \epsilon_{\text{morph}}
 $$
 
-When $\epsilon = 0$, $(\alpha, \alpha_E)$ is an exact categorical morphism (e.g., machine-checked algebraic or ODE reductions). When $\epsilon > 0$, $\epsilon$ quantifies the **aperture leakage**—the residual unmodeled dynamics bleeding across the coarse-graining waist.
+When $\epsilon_{\text{morph}} = 0$, $(\phi, \phi_E)$ is an exact categorical morphism (e.g., machine-checked algebraic or ODE reductions). When $\epsilon_{\text{morph}} > 0$, it quantifies **structural leakage**—the residual unmodeled dynamics bleeding across the coarse-graining waist. For stochastic systems with unbounded noise (where an $L^\infty$ supremum diverges), $\epsilon_{\text{morph}}$ is evaluated as the root-mean-square $L^2(\mu)$ commutation defect or generator discrepancy over the operational measure $\mu$ on $D_X$. Normalizing $\epsilon_{\text{morph}}$ by the characteristic internal velocity scale $v_{\text{int}}$ on $\mathcal{M}$ yields a dimensionless leakage ratio $\bar{\epsilon}_{\text{morph}} \sim \tau_{\text{int}} / \tau_{\text{leak}}$, linking the morphism residual directly to the slow-leak condition of the [manifesto](./manifesto.md).
 
 ### 1.3 Aperture Criticality and Active Aperture Control
 
-Complex systems form a directed acyclic tree of nested manifolds $\mathcal{M}_{k}^{(b)} \subset \mathcal{M}_{k-1}^{(p)}$ (including deep-trunk branches directly onto deeper layers $\mathcal{M}_j$, $j \ll k$). At each hourglass waist, open-loop sequential drift scales as $(1 - e)^n$ unless arrested by closed-loop **noise snapping**.
+Complex systems form a directed acyclic tree of nested manifolds $\mathcal{M}_{k}^{(b)} \subset \mathcal{M}_{k-1}^{(p)}$ (including deep-trunk branches directly onto deeper layers $\mathcal{M}_j$, $j \ll k$). At each hourglass waist, open-loop sequential drift scales as $(1 - p_{\text{err}})^n$ unless arrested by closed-loop **noise snapping**.
 
-Treating aperture leakage $\epsilon$ as a control parameter yields a three-regime phase diagram separated by a critical tearing threshold $\epsilon_c$:
+In Phase 1, EMD summarizes total effective boundary leakage via a scalar aperture parameter $\epsilon$ that aggregates **passive structural leakage** ($\epsilon_{\text{morph}}$) and **controlled aperture** ($\epsilon_{\text{ctrl}}(t)$, actively regulated perturbation, mutation rate, latent noise scale, or weight plasticity; decomposed in [mechanisms](./mechanisms.md)). Sweeping $\epsilon$ yields a three-regime phase diagram separated by a critical tearing threshold $\epsilon_c$:
 
 1. **Sealed Regime ($\epsilon = 0$):** Airtight decoupling and exact morphisms (hard deterministic waists such as compilers, type checkers, and formal proof kernels). Coherence horizons are unbounded, but generative exploration and structural adaptation vanish.
 2. **Calibrated / Subcritical Regime ($0 < \epsilon \lesssim \epsilon_c$):** Leakage remains below the error-correction threshold, allowing macroscopic structures to persist while permitting bounded boundary anomalies and stochastic search to drive adaptation and branching.
-3. **Torn Regime ($\epsilon > \epsilon_c$):** Leakage overwhelms restoring forces; previously damped transverse eigenvalues in $\mathcal{M}^\perp$ cross zero ($\lambda_\perp \to 0^+$), causing **manifold tearing** and collapse of the effective description.
+3. **Torn Regime ($\epsilon > \epsilon_c$):** Leakage overwhelms restoring forces; the least-damped transverse stability exponents in $\mathcal{M}^\perp$ cross zero from below ($\operatorname{Re}(\mu_\perp) \to 0^-$ and turn positive, $\operatorname{Re}(\mu_\perp) > 0$), breaking normal hyperbolicity and causing **manifold tearing** and collapse of the effective description.
 
-**Passive Criticality vs. Active Aperture Control:** Passive dissipative systems may self-organize to hover statically in the slightly subcritical regime ($\epsilon \lesssim \epsilon_c$). **Adaptive agency** is formalized as dynamic control over $\epsilon(t)$—actively pumping the aperture upward (soft stochastic waists: exploration, mutation, high-temperature sampling) and clamping it downward against hard deterministic verifiers ($\epsilon \to 0$) to lock in valid structures.
+**Passive Criticality vs. Active Aperture Control:** Passive dissipative systems may self-organize to hover statically in the slightly subcritical regime ($\epsilon \lesssim \epsilon_c$). **Adaptive agency** is formalized as closed-loop dynamic control over $\epsilon_{\text{ctrl}}(t)$—actively pumping the aperture upward (soft stochastic waists: exploration, mutation, latent perturbation) and clamping it downward against hard deterministic verifiers ($\epsilon_{\text{ctrl}} \to 0$) to lock in valid structures.
 
-**Optimal Aperture Hypothesis:** Across coupled multi-scale discovery and control systems, long-run verified discovery yield or adaptive complexity traces an inverted-U as a function of $\epsilon$, peaking at a nonzero optimum $0 < \epsilon^* \lesssim \epsilon_c$ rather than at $\epsilon = 0$.
+**Optimal Aperture Hypothesis:** While a generic inverted-U in verified discovery yield as a function of static $\epsilon$ follows from boundary conditions alone (zero novelty at $\epsilon = 0$; error catastrophe for $\epsilon \gg \epsilon_c$), EMD makes two non-trivial structural predictions:
+1. *Geometric Predictability of $\epsilon^*$:* The collapse threshold $\epsilon_c$ coincides with measurable transverse destabilization ($\operatorname{Re}(\mu_\perp) \to 0^-$, diverging $\tau_{\text{rec}}$ and $\sigma_\perp^2$), allowing the optimal operating point $0 < \epsilon^* \lesssim \epsilon_c$ to be localized *prior* to breakdown from pre-tearing diagnostics rather than post-hoc tuning.
+2. *Dynamic Superiority of Active Pumping:* Closed-loop endogenous pumping $\epsilon_{\text{ctrl}}(t)$ paired with hard deterministic verifiers strictly outperforms any static aperture $\epsilon^*$ over long compositional horizons.
 
-### 1.4 Reflexive Coupling, Substrate vs. Architectural Constraints, and Impedance Matching
+### 1.4 Reflexive Coupling, Constraints, the Universal Plateau, and Impedance Matching
 
 * **Reflexive Coupling:** When components estimate a macroscopic order parameter $\hat{\Phi}(\psi)$ and feed it back into the coupling operator ($\dot{\psi} = \mathcal{F}(\psi, \mathcal{W}(\hat{\Phi}))$), detailed balance breaks, shifting RG flow into non-equilibrium universality classes parameterized by topology, resource throughput $\dot{Q}$, and reflexivity.
 * **Substrate vs. Architectural Constraints:** System constraints partition into **Substrate Constraints** $\mathbf{R}_{\text{phys}}$ (energy, heat, latency, physical volume) and **Architectural Constraints** $\mathcal{T}_{\text{arch}}$ (frozen topological defaults such as serial executive bottlenecks or fixed routing graphs). Porting a manifold across substrates alters $\mathbf{R}_{\text{phys}}$ immediately while leaving $\mathcal{T}_{\text{arch}}$ intact until refactored.
+* **The Universal Plateau:** Shared explanatory geometry does not require a shared evolutionary trunk. Humans and corals share a biological trunk with no cognitive overlap, whereas humans and AI share no biological trunk yet overlap at **computational universality**. The Pleistocene overshoot—brains evolved for savanna survival discovering quantum electrodynamics and category theory—suggests that human cortex already operates near the smoothness ceiling ($\Delta\alpha \to 0^+$) on a universal explanatory plateau, with its ~10-bit/s serial conscious bottleneck reflecting an evolutionary architectural constraint ($\mathcal{T}_{\text{arch}}$) rather than a fundamental cap on explanatory reach.
 * **Active Coupling and Projection Faithfulness:** Two systems interacting across an interface $\mathcal{I}$ of capacity $C$ form a coupled hybrid manifold $\mathcal{M}_{AB}(C)$ whose joint efficiency depends on **impedance matching** between $\mathcal{I}$ and the stiff eigenmodes of $\mathcal{M}_A$ and $\mathcal{M}_B$. Even when $B$ outputs fluent symbolic summaries $s = \Pi(\psi_B)$, **projection faithfulness** fails if causal interventions $\text{do}(\psi_B)$ no longer predictably alter $s$ (post-hoc rationalization).
-* **The Efficiency–Fragility Bound:** Increasing compression efficiency (steepening FIM eigenvalue decay) strictly lowers the minimum orthogonal perturbation norm $\|\delta \psi_\perp\|$ required to induce a basin escape or manifold tear.
+* **The Compression–Fragility Tradeoff (Conditional):** Within a fixed ambient environment, aggressive *representational compression*—reducing retained effective dimensionality $d_{\text{eff}}$ or truncating sensitivity across $\mathcal{M}^\perp$ without matching physical or verifier-enforced transverse damping—leaves unmodeled orthogonal directions unconstrained under distribution shift or boundary stress, lowering the minimum off-manifold perturbation norm $\|\delta \psi_\perp\|_{\text{escape}}$ required to induce failure or basin escape. (By contrast, increasing physical transverse contraction $|\operatorname{Re}(\mu_\perp)|$ stabilizes $\mathcal{M}$; fragility arises specifically when representational truncation outpaces transverse damping.)
+
+### 1.5 Theoretical Lineage and Distinct Contributions
+
+EMD synthesizes established pillars across physics, mathematics, neuroscience, and machine learning—including inertial manifolds (Foias, Sell & Temam), sloppy models and hyperribbons (Sethna, Machta & Transtrum), the representational smoothness ceiling (Stringer et al.), critical slowing down (Scheffer et al.), error thresholds (Eigen), categorical open dynamical systems (Baez, Spivak, Myers), complementary learning systems and curvature-regularized plasticity (McClelland et al.; Kirkpatrick et al.), and autopoiesis / Markov blankets (Maturana & Varela; Friston).
+
+Rather than merely renaming these results, EMD advances three testable syntheses:
+1. Expressing boundary leakage across scales via $\epsilon$-approximate categorical morphisms ($\epsilon_{\text{morph}}$) and explicitly coupling it to active exploration/plasticity control ($\epsilon_{\text{ctrl}}(t)$).
+2. Linking pre-tearing transverse stability diagnostics ($\operatorname{Re}(\mu_\perp) \to 0^-$, $\tau_{\text{rec}}$, $\sigma_\perp^2$) directly to closed-loop endogenous aperture pumping over hard deterministic verifiers.
+3. Formalizing asymmetric human–AI alignment failure as causal tearing across a bandwidth-limited interface (the fluent-translation horizon and $F_{\text{proj}}$).
 
 ---
 
@@ -71,14 +81,15 @@ Treating aperture leakage $\epsilon$ as a control parameter yields a three-regim
 
 | Observable | Mathematical Definition | Physical / Functional Meaning |
 | :--- | :--- | :--- |
-| **Effective Dimensionality ($d_{\text{eff}}$)** | $d_{\text{eff}} = \frac{(\sum \lambda_i)^2}{\sum \lambda_i^2}$ | Participation ratio of FIM/covariance eigenvalues; active width of the hyperribbon. |
-| **Smoothness Margin ($\Delta\alpha$)** | $\Delta\alpha = \alpha - \left(1 + \frac{2}{d_{\text{in}}}\right)$ | Distance of covariance power-law decay $\alpha$ from the fractal tearing ceiling. |
-| **Aperture Leakage ($\epsilon$)** | $\sup_{D_X, E} \| d\alpha_x(f(x,e)) - g(\alpha(x), \alpha_E(e)) \|$ | Bounded-distortion residual of an approximate dynamical morphism across a waist. |
-| **Critical Slowing Down ($\tau_{\text{rec}}$)** | Autocorrelation decay time $\tau_{\text{rec}}$ and variance $\sigma^2_\perp$ of transverse perturbations | Pre-tearing early-warning signal diverging as $\epsilon \to \epsilon_c^-$. |
-| **Manifold Alignment ($S_{\text{align}}$)** | $\min_{\mathbf{R} \in O(d)} \|\mathbf{X}\mathbf{R} - \mathbf{Y}\|_F$ | Procrustes / CKA score (global or $k$-NN local) quantifying cross-substrate isometry. |
-| **Thermodynamic-Informational Efficiency ($\eta$)** | $\eta = \frac{I(\text{Past}; \text{Future}) \text{ or Control Gain}}{\dot{\Sigma}}$ | Predictive compression or control achieved per unit entropy production $\dot{\Sigma}$. |
-| **Orthogonal Fragility ($\kappa_\perp$)** | $\kappa_\perp = \left(\min_{\delta \psi \in \mathcal{M}^\perp} \|\delta \psi\|_{\text{escape}}\right)^{-1}$ | Inverse of minimum sloppy-direction perturbation inducing a basin escape. |
-| **Coupling Gain ($\Gamma(C)$)** | $\Gamma(C) = \eta(\mathcal{M}_{AB}(C)) - \max(\eta_A, \eta_B)$ | Net efficiency expansion across an interface of channel capacity $C$. |
+| **Effective Dimensionality ($d_{\text{eff}}$)** | $d_{\text{eff}} = \frac{(\sum \lambda_i(\Sigma))^2}{\sum \lambda_i(\Sigma)^2}$ | Participation ratio of state covariance eigenvalues; active width of the representation. |
+| **Smoothness Margin ($\Delta\alpha$)** | $\Delta\alpha = \alpha - \left(1 + \frac{2}{d_{\text{in}}}\right)$ | Distance of covariance power-law decay $\lambda_n(\Sigma) \propto n^{-\alpha}$ from the fractal tearing ceiling. |
+| **Structural Leakage ($\epsilon_{\text{morph}}$)** | $\sup_{D_X, E} \| d\phi_x(f(x,e)) - g(\phi(x), \phi_E(e)) \|$ (or $L^2(\mu)$ / generator defect) | Bounded-distortion residual of an approximate dynamical morphism across a waist. |
+| **Controlled Aperture ($\epsilon_{\text{ctrl}}(t)$)** | Active perturbation / mutation / plasticity rate | Regulated exploration or plasticity dial; combines with $\epsilon_{\text{morph}}$ into Phase 1 scalar $\epsilon$. |
+| **Critical Slowing Down ($\tau_{\text{rec}}, \sigma_\perp^2$)** | Transverse autocorrelation decay $\tau_{\text{rec}} \sim |\operatorname{Re}(\mu_\perp)|^{-1}$ and variance $\sigma^2_\perp$ | Pre-tearing early-warning signal diverging as $\operatorname{Re}(\mu_\perp) \to 0^-$ ($\epsilon \to \epsilon_c^-$). |
+| **Manifold Alignment ($S_{\text{align}}$)** | Local $k$-NN tangent Procrustes / local CKA / geodesic distance correlation (global $\min_{\mathbf{R} \in O(d)} \|\mathbf{X}\mathbf{R} - \mathbf{Y}\|_F$ for linear case) | Coordinate-tolerant geometric alignment across substrates on matched task states. |
+| **Thermodynamic-Informational Efficiency ($\eta$)** | $\eta = \frac{I(\text{Past}; \text{Future}) \text{ or Control Gain}}{\dot{S}_{\text{prod}}}$ | Predictive compression or control achieved per unit entropy production $\dot{S}_{\text{prod}}$. |
+| **Orthogonal Fragility ($\kappa_\perp$)** | $\kappa_\perp = \left(\min_{\delta \psi \in \mathcal{M}^\perp} \|\delta \psi\|_{\text{escape}}\right)^{-1}$ | Inverse of minimum off-manifold perturbation inducing failure or basin escape under shift. |
+| **Coupling Gain ($\Gamma(C)$)** | $\Gamma(C) = \eta(\mathcal{M}_{AB}(C)) - \max(\eta_A, \eta_B)$ | Net efficiency expansion across an interface $\mathcal{I}$ of channel capacity $C$. |
 | **Projection Faithfulness ($F_{\text{proj}}$)** | Normalized interventional mutual information $I(\text{do}(\psi_B); \Pi(\psi_B))$ | Measures whether low-bandwidth symbolic translations track true internal causal states. |
 
 ---
@@ -86,19 +97,19 @@ Treating aperture leakage $\epsilon$ as a control parameter yields a three-regim
 ## 3. Experimental Program
 
 ### Experiment 1: Cross-Substrate Manifold Alignment and Smoothness Scaling
-* **Objective:** Test whether independent substrates solving the same physical control task converge on isometric manifolds near the same smoothness ceiling.
+* **Objective:** Test whether independent substrates solving the same physical control task converge on geometrically aligned manifolds near the same smoothness ceiling.
 * **Setup:** Train or evolve three distinct architectures on an identical continuous-control task: (1) a deep neural network, (2) a simulated gene regulatory network (coupled ODEs), and (3) a local-rule active-matter swarm.
-* **Prediction:** Across all three substrates, systems operating at matching spatiotemporal scales will exhibit statistically significant local and linear alignment ($S_{\text{align}}$) within their top $d_{\text{eff}}$ stiff modes, while converging near $\Delta\alpha \to 0^+$ as task complexity increases.
+* **Prediction:** Across all three substrates, systems operating at matching spatiotemporal scales will exhibit statistically significant local geometric alignment ($S_{\text{align}}$ via $k$-NN tangent Procrustes, local CKA, and geodesic distance correlation) within their top $d_{\text{eff}}$ modes, while converging near $\Delta\alpha \to 0^+$ as task complexity increases.
 
 ### Experiment 2: Optimal Aperture Sweep and Hard vs. Soft Waists (FormalGen-Style Benchmark)
-* **Objective:** Test the Optimal Aperture Hypothesis and quantify how hard deterministic waists versus soft stochastic waists govern coherence horizons and verified discovery yield.
-* **Setup:** Build a compositional synthesis pipeline (modeled on typed categorical registries with Lean 4 verification and numerical simulation) across four regimes: (a) open-loop stochastic generation, (b) soft stochastic waist only (CoT/untyped graph), (c) hard deterministic waist only ($\epsilon = 0$, no stochastic mutation), and (d) active aperture pumping $\epsilon(t)$ pairing stochastic mutation with typed-domain screening, Lean proof reuse, and high-fidelity simulation. Sweep mutation/relaxation aperture $\epsilon$.
-* **Prediction:** Open-loop coherence will decay exponentially as $(1 - e)^n$; $\epsilon = 0$ will yield zero novel verified assemblies; active pumping over a hard verifier will exhibit a sharp inverted-U in verified multi-mechanism discovery yield peaking at a nonzero $\epsilon^* \lesssim \epsilon_c$, alongside superlinear proof-reuse scaling.
+* **Objective:** Test the non-trivial predictions of the Optimal Aperture Hypothesis and quantify how hard deterministic waists versus soft stochastic waists govern coherence horizons and verified discovery yield.
+* **Setup:** Build a compositional synthesis pipeline modeled on [FormalGen](https://arxiv.org/abs/2611.41809) (typed categorical registries with Lean 4 verification and numerical simulation) across four regimes: (a) open-loop stochastic generation, (b) soft stochastic waist only (CoT/untyped graph), (c) hard deterministic waist only ($\epsilon_{\text{ctrl}} = 0$, no stochastic mutation), and (d) active aperture pumping $\epsilon_{\text{ctrl}}(t)$ pairing stochastic mutation with typed-domain screening, Lean proof reuse, and high-fidelity simulation. Sweep static $\epsilon_{\text{ctrl}}$ and compare against closed-loop endogenous schedules driven by pre-tearing/rejection diagnostics.
+* **Prediction:** Open-loop coherence will decay exponentially as $(1 - p_{\text{err}})^n$; $\epsilon_{\text{ctrl}} = 0$ will yield zero novel verified assemblies; static sweeps over a hard verifier will exhibit an inverted-U in verified multi-mechanism discovery yield whose peak $\epsilon^* \lesssim \epsilon_c$ is predicted ahead of collapse by rising pre-tearing observables ($\tau_{\text{rec}}$, rejection autocorrelation); and closed-loop active pumping $\epsilon_{\text{ctrl}}(t)$ will outperform the optimal static $\epsilon^*$ baseline alongside superlinear proof-reuse scaling.
 
-### Experiment 3: Pre-Tearing Diagnostics and the Efficiency–Fragility Tradeoff
-* **Objective:** Test whether steeper dimensional collapse increases orthogonal fragility and whether critical slowing down predicts manifold tearing before boundary failure.
-* **Setup:** Evaluate (a) neural networks under varying compression strengths, and (b) Lean-verified effective physical models (e.g., beam/laminate or biophysical ODEs) pushed systematically toward the boundary of their admissible domain $D_X$ against a high-fidelity finite-element or microscopic simulator.
-* **Prediction:** Across substrates, $\kappa_\perp$ will scale positively with compression steepness. As parameters approach the tearing boundary $\epsilon \to \epsilon_c^-$ where unmodeled transverse modes turn stiff, recovery time $\tau_{\text{rec}}$ and residual variance $\sigma^2_\perp$ will rise predictably prior to macroscopic model failure.
+### Experiment 3: Pre-Tearing Diagnostics and the Compression–Fragility Tradeoff
+* **Objective:** Test whether tighter representational truncation increases orthogonal fragility under off-manifold shift and whether critical slowing down predicts manifold tearing before boundary failure.
+* **Setup:** Evaluate (a) neural networks under varying bottleneck compression/truncation strengths probed with off-manifold perturbations in $\mathcal{M}^\perp$, and (b) Lean-verified reduced physical models (e.g., beam/laminate or biophysical ODEs) pushed systematically toward the boundary of their admissible domain $D_X$ against a high-fidelity finite-element or microscopic simulator.
+* **Prediction:** Under fixed ambient complexity, $\kappa_\perp$ will scale positively with representational truncation when orthogonal directions lack matching damping. As physical parameters approach the tearing boundary $\epsilon_{\text{morph}} \to \epsilon_c^-$ where unmodeled transverse modes lose stability ($\operatorname{Re}(\mu_\perp) \to 0^-$), recovery time $\tau_{\text{rec}}$ and transverse residual variance $\sigma^2_\perp$ will rise predictably prior to macroscopic model failure.
 
 ### Experiment 4: Reflexive Phase Transitions in a Minimal Toy Model
 * **Objective:** Determine how internal modeling and feedback alter classical universality classes.
@@ -107,17 +118,20 @@ Treating aperture leakage $\epsilon$ as a control parameter yields a three-regim
 
 ### Experiment 5: Bandwidth-Limited Coupling, Horizon Formation, and Projection Faithfulness
 * **Objective:** Measure impedance matching, epistemic horizon formation, and causal faithfulness when a high-dimensional system communicates through a narrow bottleneck.
-* **Setup:** Couple a low-dimensional, slow agent $A$ and a high-dimensional, fast agent $B$ on a joint task through a tunable discrete communication channel of capacity $C$. Perform causal interventions $\text{do}(\psi_B)$ on $B$'s latent state and measure both joint coupling gain $\Gamma(C)$ and projection faithfulness $F_{\text{proj}}$.
+* **Setup:** Couple a low-dimensional, slow agent $A$ and a high-dimensional, fast agent $B$ on a joint task through a tunable discrete communication channel $\mathcal{I}$ of capacity $C$. Perform causal interventions $\text{do}(\psi_B)$ on $B$'s latent state and measure both joint coupling gain $\Gamma(C)$ and projection faithfulness $F_{\text{proj}}$.
 * **Prediction:** As $B$'s dimensionality and timescale diverge from $A$'s, $\Gamma(C)$ will collapse sharply below a critical capacity $C^*$ unless the interface basis dynamically aligns with $B$'s stiffest eigenmodes; simultaneously, $F_{\text{proj}}$ will drop even while $B$'s messages remain syntactically fluent, empirically isolating the fluent-translation horizon.
 
 ---
 
 ## 4. Falsification Criteria
 
-Effective Manifold Dynamics is empirically falsified if experimental execution demonstrates any of the following:
-1. **No Cross-Substrate Isometry:** Independent adaptive systems solving identical physical tasks show no statistically significant local or global manifold alignment ($S_{\text{align}}$ indistinguishable from random projections) even within their stiffest modes.
-2. **Violation of Smoothness-Generalization Coupling:** Adaptive systems routinely achieve stable generalization well below the smoothness ceiling ($\Delta\alpha \ll 0$) without fractal tearing.
-3. **Failure of the Optimal Aperture Hypothesis:** Verified discovery yield or adaptive complexity is strictly monotonic in $\epsilon$ (peaking at $\epsilon = 0$ or increasing without bound), or soft stochastic waists match hard deterministic verifiers over arbitrarily long horizons.
-4. **No Pre-Tearing Slowing Down or Fragility Coupling:** Systems can be compressed arbitrarily without increasing $\kappa_\perp$, or effective models tear abruptly against microscopic simulators with no preceding rise in $\tau_{\text{rec}}$ or $\sigma^2_\perp$.
-5. **Total Loss of Universality Under Reflexivity:** Adding minimal reflexive feedback destroys all scaling behavior and reproducible critical exponents, yielding purely parameter-dependent, non-universal dynamics.
-6. **No Horizon or Faithfulness Decay:** Coupling gain $\Gamma(C)$ and projection faithfulness $F_{\text{proj}}$ degrade smoothly and linearly with bandwidth $C$ regardless of timescale divergence or basis alignment.
+EMD separates **core falsification criteria** (failure of which invalidates the central framework) from **auxiliary conjectures** (failure of which bounds the framework's scope without refuting its core control and interface claims).
+
+### Core Falsification Criteria
+1. **Failure of Aperture Criticality & Active Pumping:** Effective models tear abruptly against microscopic simulators with no preceding rise in $\tau_{\text{rec}}$ or $\sigma^2_\perp$ (pre-tearing diagnostics fail to anticipate $\epsilon_c$), soft stochastic waists match hard deterministic verifiers over arbitrarily long horizons, or closed-loop active pumping $\epsilon_{\text{ctrl}}(t)$ fails to outperform static $\epsilon^*$ baselines.
+2. **Failure of Smoothness & Compression–Fragility Coupling:** Adaptive systems routinely achieve stable generalization well below the smoothness ceiling ($\Delta\alpha \ll 0$) without fractal tearing, or aggressive representational truncation incurs no increase in orthogonal fragility $\kappa_\perp$ under off-manifold shift.
+3. **No Interface Horizon or Faithfulness Decay:** Coupling gain $\Gamma(C)$ and projection faithfulness $F_{\text{proj}}$ degrade smoothly and linearly with bandwidth $C$ regardless of timescale divergence or eigenmode alignment, refuting the fluent-translation horizon.
+
+### Auxiliary / Domain-Specific Conjectures
+4. **No Cross-Substrate Alignment (Experiment 1):** Independent adaptive substrates (NN, GRN, swarm) solving identical physical control tasks show no statistically significant local geometric alignment ($S_{\text{align}}$ indistinguishable from chance) even within their top $d_{\text{eff}}$ modes.
+5. **No Universal Scaling Under Reflexivity (Experiment 4):** Adding minimal reflexive feedback destroys all scaling behavior and reproducible critical exponents, yielding purely parameter-dependent, non-universal dynamics.
