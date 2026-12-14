@@ -73,4 +73,4 @@ The goal of Effective Manifold Dynamics is to replace intuition with instrumenta
 * To detect impending manifold tearing *before* failure via critical slowing down and transverse-mode diagnostics.
 * To test whether verified discovery and adaptive complexity genuinely peak at a predictable nonzero optimum $0 < \epsilon^* \lesssim \epsilon_c$—and whether closed-loop endogenous pumping outperforms any static dial.
 
-The accompanying research [program](./program.md) translates these principles into formal definitions, quantitative observables, runnable benchmarks, and explicit falsification criteria, while [aperture mechanisms](./mechanisms.md) decomposes scalar $\epsilon$ into the multi-timescale, directional control architecture required for continual learning.
+The accompanying research [program](./program.md) translates these principles into formal definitions, quantitative observables, Phase 1 runnable benchmarks, Phase 2 continual-learning aperture mechanisms, and explicit falsification criteria.

@@ -46,7 +46,7 @@ When $\epsilon_{\text{morph}} = 0$, $(\phi, \phi_E)$ is an exact categorical mor
 
 Complex systems form a directed acyclic tree of nested manifolds $\mathcal{M}_{k}^{(b)} \subset \mathcal{M}_{k-1}^{(p)}$ (including deep-trunk branches directly onto deeper layers $\mathcal{M}_j$, $j \ll k$). At each hourglass waist, open-loop sequential drift scales as $(1 - p_{\text{err}})^n$ unless arrested by closed-loop **noise snapping**.
 
-In Phase 1, EMD summarizes total effective boundary leakage via a scalar aperture parameter $\epsilon$ that aggregates **passive structural leakage** ($\epsilon_{\text{morph}}$) and **controlled aperture** ($\epsilon_{\text{ctrl}}(t)$, actively regulated perturbation, mutation rate, latent noise scale, or weight plasticity; decomposed in [mechanisms](./mechanisms.md)). Sweeping $\epsilon$ yields a three-regime phase diagram separated by a critical tearing threshold $\epsilon_c$:
+In Phase 1, EMD summarizes total effective boundary leakage via a scalar aperture parameter $\epsilon$ that aggregates **passive structural leakage** ($\epsilon_{\text{morph}}$) and **controlled aperture** ($\epsilon_{\text{ctrl}}(t)$, actively regulated perturbation, mutation rate, latent noise scale, or weight plasticity; decomposed for Phase 2 continual learning in §1.4). Sweeping $\epsilon$ yields a three-regime phase diagram separated by a critical tearing threshold $\epsilon_c$:
 
 1. **Sealed Regime ($\epsilon = 0$):** Airtight decoupling and exact morphisms (hard deterministic waists such as compilers, type checkers, and formal proof kernels). Coherence horizons are unbounded, but generative exploration and structural adaptation vanish.
 2. **Calibrated / Subcritical Regime ($0 < \epsilon \lesssim \epsilon_c$):** Leakage remains below the error-correction threshold, allowing macroscopic structures to persist while permitting bounded boundary anomalies and stochastic search to drive adaptation and branching.
@@ -58,7 +58,23 @@ In Phase 1, EMD summarizes total effective boundary leakage via a scalar apertur
 1. *Geometric Predictability of $\epsilon^*$:* The collapse threshold $\epsilon_c$ coincides with measurable transverse destabilization ($\operatorname{Re}(\mu_\perp) \to 0^-$, diverging $\tau_{\text{rec}}$ and $\sigma_\perp^2$), allowing the optimal operating point $0 < \epsilon^* \lesssim \epsilon_c$ to be localized *prior* to breakdown from pre-tearing diagnostics rather than post-hoc tuning.
 2. *Dynamic Superiority of Active Pumping:* Closed-loop endogenous pumping $\epsilon_{\text{ctrl}}(t)$ paired with hard deterministic verifiers strictly outperforms any static aperture $\epsilon^*$ over long compositional horizons.
 
-### 1.4 Reflexive Coupling, Constraints, the Universal Plateau, and Impedance Matching
+### 1.4 Phase 2 Decomposition of Controlled Aperture (Continual Learning)
+
+Treating $\epsilon$ as a scalar in Phase 1 is a deliberate macroscopic summary—analogous to temperature $T$ or the Reynolds number $Re$—sufficient to locate $\epsilon_c$, measure pre-tearing diagnostics, and benchmark verifier-coupled pumping. Transitioning from observing phase transitions to engineering continual learning and autonomous agency decomposes the controlled aperture $\epsilon_{\text{ctrl}}(t)$ along two axes:
+
+**Four-Part Aperture Anatomy:**
+1. **Directional Geometry (Anisotropic Stiffness):** Uniformly widening $\epsilon_{\text{ctrl}}$ shreds previously learned structure. Adaptive systems track local parameter-space curvature (e.g., via $\mathbf{F}_{\text{FIM}}$), clamping $\epsilon_{\text{ctrl}} \to 0$ along stiff, load-bearing directions while leaving sloppy, flat subspaces open to absorb new variation.
+2. **Selective Salience Gating (Semipermeable Valves):** Rather than acting as blind mesh sieves, adaptive boundaries operate as salience-gated valves—selectively admitting structured prediction errors, boundary anomalies, and high-value surprises while filtering out uninformative background noise.
+3. **Multi-Timescale Separation (Two-Tier Pumping):** Continual learning avoids pumping core weights directly, instead coupling a **fast, high-leak buffer** (hippocampus, working memory, episodic scratchpad) to a **slow, low-leak trunk** (neocortex, base parameters, verified axioms) so candidate structures are tested and consolidated across timescales before altering core geometry.
+4. **Structural Branching (Bending vs. Forking):** When persistent leakage cannot be accommodated within the sloppy subspace of the current admissible domain $D_X$, the system detects the impending tear and allocates fresh capacity—spawning a new sub-manifold, adapter, or coordinate rather than overwriting existing stiff modes.
+
+**Perturbation Depth and Source:**
+* **Surface Projection Noise vs. Bulk Latent Leakage:** Discrete output temperature $T$ is a valid Phase 1 stand-in for $\epsilon_{\text{ctrl}}$, but injects blind, isotropic entropy only at the output skin *after* a deterministic forward pass. By contrast, **bulk leakage** perturbs continuous high-dimensional latent states prior to projection, and **informative bleed** carries directional signal from the underlying substrate (e.g., unmodeled physical or metabolic anomalies) rather than pure isotropic noise.
+* **Adjacent Bleed (Modeling Assumption):** Controlled leakage from the immediate underlying layer (e.g., thermal/biochemical variance beneath neural firing, or latent-state perturbation beneath symbolic reasoning) suffices to drive open-ended adaptation without invoking exotic vertical coupling to fundamental physics, preserving the Universal Plateau across substrates.
+
+Under this decomposition, continual learning is formalized as **directional, multi-timescale, endogenous aperture pumping**: using internal stall, uncertainty, or pre-tearing signals to regulate $\epsilon_{\text{ctrl}}(t)$ in a closed loop rather than relying on frozen post-training weights or exogenous schedules.
+
+### 1.5 Reflexive Coupling, Constraints, the Universal Plateau, and Impedance Matching
 
 * **Reflexive Coupling:** When components estimate a macroscopic order parameter $\hat{\Phi}(\psi)$ and feed it back into the coupling operator ($\dot{\psi} = \mathcal{F}(\psi, \mathcal{W}(\hat{\Phi}))$), detailed balance breaks, shifting RG flow into non-equilibrium universality classes parameterized by topology, resource throughput $\dot{Q}$, and reflexivity.
 * **Substrate vs. Architectural Constraints:** System constraints partition into **Substrate Constraints** $\mathbf{R}_{\text{phys}}$ (energy, heat, latency, physical volume) and **Architectural Constraints** $\mathcal{T}_{\text{arch}}$ (frozen topological defaults such as serial executive bottlenecks or fixed routing graphs). Porting a manifold across substrates alters $\mathbf{R}_{\text{phys}}$ immediately while leaving $\mathcal{T}_{\text{arch}}$ intact until refactored.
@@ -66,7 +82,7 @@ In Phase 1, EMD summarizes total effective boundary leakage via a scalar apertur
 * **Active Coupling and Projection Faithfulness:** Two systems interacting across an interface $\mathcal{I}$ of capacity $C$ form a coupled hybrid manifold $\mathcal{M}_{AB}(C)$ whose joint efficiency depends on **impedance matching** between $\mathcal{I}$ and the stiff eigenmodes of $\mathcal{M}_A$ and $\mathcal{M}_B$. Even when $B$ outputs fluent symbolic summaries $s = \Pi(\psi_B)$, **projection faithfulness** fails if causal interventions $\text{do}(\psi_B)$ no longer predictably alter $s$ (post-hoc rationalization).
 * **The Compression–Fragility Tradeoff (Conditional):** Within a fixed ambient environment, aggressive *representational compression*—reducing retained effective dimensionality $d_{\text{eff}}$ or truncating sensitivity across $\mathcal{M}^\perp$ without matching physical or verifier-enforced transverse damping—leaves unmodeled orthogonal directions unconstrained under distribution shift or boundary stress, lowering the minimum off-manifold perturbation norm $\|\delta \psi_\perp\|_{\text{escape}}$ required to induce failure or basin escape. (By contrast, increasing physical transverse contraction $|\operatorname{Re}(\mu_\perp)|$ stabilizes $\mathcal{M}$; fragility arises specifically when representational truncation outpaces transverse damping.)
 
-### 1.5 Theoretical Lineage and Distinct Contributions
+### 1.6 Theoretical Lineage and Distinct Contributions
 
 EMD synthesizes established pillars across physics, mathematics, neuroscience, and machine learning—including inertial manifolds (Foias, Sell & Temam), sloppy models and hyperribbons (Sethna, Machta & Transtrum), the representational smoothness ceiling (Stringer et al.), critical slowing down (Scheffer et al.), error thresholds (Eigen), categorical open dynamical systems (Baez, Spivak, Myers), complementary learning systems and curvature-regularized plasticity (McClelland et al.; Kirkpatrick et al.), and autopoiesis / Markov blankets (Maturana & Varela; Friston).
 
@@ -84,7 +100,7 @@ Rather than merely renaming these results, EMD advances three testable syntheses
 | **Effective Dimensionality ($d_{\text{eff}}$)** | $d_{\text{eff}} = \frac{(\sum \lambda_i(\Sigma))^2}{\sum \lambda_i(\Sigma)^2}$ | Participation ratio of state covariance eigenvalues; active width of the representation. |
 | **Smoothness Margin ($\Delta\alpha$)** | $\Delta\alpha = \alpha - \left(1 + \frac{2}{d_{\text{in}}}\right)$ | Distance of covariance power-law decay $\lambda_n(\Sigma) \propto n^{-\alpha}$ from the fractal tearing ceiling. |
 | **Structural Leakage ($\epsilon_{\text{morph}}$)** | $\sup_{D_X, E} \| d\phi_x(f(x,e)) - g(\phi(x), \phi_E(e)) \|$ (or $L^2(\mu)$ / generator defect) | Bounded-distortion residual of an approximate dynamical morphism across a waist. |
-| **Controlled Aperture ($\epsilon_{\text{ctrl}}(t)$)** | Active perturbation / mutation / plasticity rate | Regulated exploration or plasticity dial; combines with $\epsilon_{\text{morph}}$ into Phase 1 scalar $\epsilon$. |
+| **Controlled Aperture ($\epsilon_{\text{ctrl}}(t)$)** | Active perturbation / mutation / plasticity rate (scalar in Phase 1; anisotropic/multi-timescale in Phase 2) | Regulated exploration or plasticity control; combines with $\epsilon_{\text{morph}}$ into Phase 1 scalar $\epsilon$. |
 | **Critical Slowing Down ($\tau_{\text{rec}}, \sigma_\perp^2$)** | Transverse autocorrelation decay $\tau_{\text{rec}} \sim |\operatorname{Re}(\mu_\perp)|^{-1}$ and variance $\sigma^2_\perp$ | Pre-tearing early-warning signal diverging as $\operatorname{Re}(\mu_\perp) \to 0^-$ ($\epsilon \to \epsilon_c^-$). |
 | **Manifold Alignment ($S_{\text{align}}$)** | Local $k$-NN tangent Procrustes / local CKA / geodesic distance correlation (global $\min_{\mathbf{R} \in O(d)} \|\mathbf{X}\mathbf{R} - \mathbf{Y}\|_F$ for linear case) | Coordinate-tolerant geometric alignment across substrates on matched task states. |
 | **Thermodynamic-Informational Efficiency ($\eta$)** | $\eta = \frac{I(\text{Past}; \text{Future}) \text{ or Control Gain}}{\dot{S}_{\text{prod}}}$ | Predictive compression or control achieved per unit entropy production $\dot{S}_{\text{prod}}$. |
@@ -96,30 +112,40 @@ Rather than merely renaming these results, EMD advances three testable syntheses
 
 ## 3. Experimental Program
 
-### Experiment 1: Cross-Substrate Manifold Alignment and Smoothness Scaling
+### Phase 1: Core Baseline Experiments
+
+#### Experiment 1: Cross-Substrate Manifold Alignment and Smoothness Scaling
 * **Objective:** Test whether independent substrates solving the same physical control task converge on geometrically aligned manifolds near the same smoothness ceiling.
 * **Setup:** Train or evolve three distinct architectures on an identical continuous-control task: (1) a deep neural network, (2) a simulated gene regulatory network (coupled ODEs), and (3) a local-rule active-matter swarm.
 * **Prediction:** Across all three substrates, systems operating at matching spatiotemporal scales will exhibit statistically significant local geometric alignment ($S_{\text{align}}$ via $k$-NN tangent Procrustes, local CKA, and geodesic distance correlation) within their top $d_{\text{eff}}$ modes, while converging near $\Delta\alpha \to 0^+$ as task complexity increases.
 
-### Experiment 2: Optimal Aperture Sweep and Hard vs. Soft Waists (FormalGen-Style Benchmark)
+#### Experiment 2: Optimal Aperture Sweep and Hard vs. Soft Waists (FormalGen-Style Benchmark)
 * **Objective:** Test the non-trivial predictions of the Optimal Aperture Hypothesis and quantify how hard deterministic waists versus soft stochastic waists govern coherence horizons and verified discovery yield.
 * **Setup:** Build a compositional synthesis pipeline modeled on [FormalGen](https://arxiv.org/abs/2611.41809) (typed categorical registries with Lean 4 verification and numerical simulation) across four regimes: (a) open-loop stochastic generation, (b) soft stochastic waist only (CoT/untyped graph), (c) hard deterministic waist only ($\epsilon_{\text{ctrl}} = 0$, no stochastic mutation), and (d) active aperture pumping $\epsilon_{\text{ctrl}}(t)$ pairing stochastic mutation with typed-domain screening, Lean proof reuse, and high-fidelity simulation. Sweep static $\epsilon_{\text{ctrl}}$ and compare against closed-loop endogenous schedules driven by pre-tearing/rejection diagnostics.
 * **Prediction:** Open-loop coherence will decay exponentially as $(1 - p_{\text{err}})^n$; $\epsilon_{\text{ctrl}} = 0$ will yield zero novel verified assemblies; static sweeps over a hard verifier will exhibit an inverted-U in verified multi-mechanism discovery yield whose peak $\epsilon^* \lesssim \epsilon_c$ is predicted ahead of collapse by rising pre-tearing observables ($\tau_{\text{rec}}$, rejection autocorrelation); and closed-loop active pumping $\epsilon_{\text{ctrl}}(t)$ will outperform the optimal static $\epsilon^*$ baseline alongside superlinear proof-reuse scaling.
 
-### Experiment 3: Pre-Tearing Diagnostics and the Compression–Fragility Tradeoff
+#### Experiment 3: Pre-Tearing Diagnostics and the Compression–Fragility Tradeoff
 * **Objective:** Test whether tighter representational truncation increases orthogonal fragility under off-manifold shift and whether critical slowing down predicts manifold tearing before boundary failure.
 * **Setup:** Evaluate (a) neural networks under varying bottleneck compression/truncation strengths probed with off-manifold perturbations in $\mathcal{M}^\perp$, and (b) Lean-verified reduced physical models (e.g., beam/laminate or biophysical ODEs) pushed systematically toward the boundary of their admissible domain $D_X$ against a high-fidelity finite-element or microscopic simulator.
 * **Prediction:** Under fixed ambient complexity, $\kappa_\perp$ will scale positively with representational truncation when orthogonal directions lack matching damping. As physical parameters approach the tearing boundary $\epsilon_{\text{morph}} \to \epsilon_c^-$ where unmodeled transverse modes lose stability ($\operatorname{Re}(\mu_\perp) \to 0^-$), recovery time $\tau_{\text{rec}}$ and transverse residual variance $\sigma^2_\perp$ will rise predictably prior to macroscopic model failure.
 
-### Experiment 4: Reflexive Phase Transitions in a Minimal Toy Model
+#### Experiment 4: Reflexive Phase Transitions in a Minimal Toy Model
 * **Objective:** Determine how internal modeling and feedback alter classical universality classes.
 * **Setup:** Modify a 2D active Ising model so agents maintain a local estimate $\hat{\Phi}_i$ of global magnetization and adjust local coupling $J_{ij}(\hat{\Phi}_i)$ in response (reinforcing or contrarian).
 * **Prediction:** Beyond a critical reflexivity threshold, critical exponents ($\beta, \gamma, \nu$) will depart from the classical Ising/Wilson–Fisher class, transitioning either to a new non-equilibrium fixed point or persistent oscillatory metastability.
 
-### Experiment 5: Bandwidth-Limited Coupling, Horizon Formation, and Projection Faithfulness
+#### Experiment 5: Bandwidth-Limited Coupling, Horizon Formation, and Projection Faithfulness
 * **Objective:** Measure impedance matching, epistemic horizon formation, and causal faithfulness when a high-dimensional system communicates through a narrow bottleneck.
 * **Setup:** Couple a low-dimensional, slow agent $A$ and a high-dimensional, fast agent $B$ on a joint task through a tunable discrete communication channel $\mathcal{I}$ of capacity $C$. Perform causal interventions $\text{do}(\psi_B)$ on $B$'s latent state and measure both joint coupling gain $\Gamma(C)$ and projection faithfulness $F_{\text{proj}}$.
 * **Prediction:** As $B$'s dimensionality and timescale diverge from $A$'s, $\Gamma(C)$ will collapse sharply below a critical capacity $C^*$ unless the interface basis dynamically aligns with $B$'s stiffest eigenmodes; simultaneously, $F_{\text{proj}}$ will drop even while $B$'s messages remain syntactically fluent, empirically isolating the fluent-translation horizon.
+
+### Phase 2: Decomposed Aperture Probes (Post-Baseline)
+
+*Gated on Phase 1: implement after baseline experiments establish the scalar tearing threshold $\epsilon_c$, pre-tearing diagnostics, and verifier-coupled pumping baseline ([Experiment 2](#experiment-2-optimal-aperture-sweep-and-hard-vs-soft-waists-formalgen-style-benchmark)).*
+
+1. **Surface vs. Bulk Sweep:** Compare verified discovery yield when sweeping discrete output temperature $T$ against injecting structured perturbation directly into continuous latent states prior to projection.
+2. **Scalar vs. Two-Tier Continual Learning:** Compare a single global plasticity dial against a two-tier (fast high-leak buffer + slow curvature-gated $\mathbf{F}_{\text{FIM}}$ trunk) architecture under non-stationary task shifts.
+3. **Closed-Loop Endogenous Control Under Continual-Learning Drift:** Wire internal pre-tearing or stall signals (e.g., rising $\tau_{\text{rec}}$, verifier rejection autocorrelation, or prediction uncertainty) directly to an agent's decomposed aperture controller $\epsilon_{\text{ctrl}}(t)$ under non-stationary task drift, measuring stability and retention against static-$\epsilon$ and exogenous-schedule baselines.
 
 ---
 
